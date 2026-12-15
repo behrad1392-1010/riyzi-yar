@@ -1,0 +1,1869 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#10182b" />
+    <title>ریاضی‌یار | دستیار هوشمند ریاضی</title>
+    <style>
+      :root {
+        --bg: #0b1220;
+        --panel: #111c30;
+        --card: #142139;
+        --input: #0b162a;
+        --border: #293d5d;
+        --primary: #1686df;
+        --primary-hover: #0871c2;
+        --accent: #55b6ff;
+        --text: #f1f5f9;
+        --muted: #9baec8;
+        --res-bg: #0c302d;
+        --res-text: #77edc1;
+        --err-bg: #381620;
+        --err-text: #ff9db0;
+      }
+      body.light {
+        --bg: #f1f5f9;
+        --panel: #ffffff;
+        --card: #ffffff;
+        --input: #f8fafc;
+        --border: #cbd5e1;
+        --primary: #0284c7;
+        --primary-hover: #0369a1;
+        --accent: #0284c7;
+        --text: #0f172a;
+        --muted: #475569;
+        --res-bg: #ecfdf5;
+        --res-text: #065f46;
+        --err-bg: #fef2f2;
+        --err-text: #b91c1c;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      button {
+        font-family: Vazir;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Vazir, Arial, sans-serif;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+
+      @font-face {
+        font-family: Vazir;
+        src: url(Vazir.ttf);
+      }
+
+      header {
+        background: var(--panel);
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .brand {
+        text-align: right;
+      }
+      header h1 {
+        margin: 0;
+        color: var(--accent);
+        font-size: 24px;
+      }
+      header p {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .theme-btn {
+        background: var(--card);
+        color: var(--text);
+        border: 1px solid var(--border);
+        padding: 8px 14px;
+        border-radius: 9px;
+        cursor: pointer;
+        font-size: 13px;
+      }
+      .layout {
+        display: flex;
+        min-height: calc(100vh - 76px);
+      }
+      aside {
+        width: 225px;
+        background: var(--panel);
+        padding: 14px;
+        border-left: 1px solid var(--border);
+        flex-shrink: 0;
+      }
+      aside button {
+        width: 100%;
+        text-align: right;
+        background: transparent;
+        color: var(--text);
+        border: 0;
+        padding: 11px 13px;
+        border-radius: 9px;
+        margin: 3px 0;
+        cursor: pointer;
+        font-size: 13.5px;
+        transition: background 0.15s;
+      }
+      aside button.active,
+      aside button:hover {
+        background: var(--primary);
+        color: #fff;
+      }
+      main {
+        flex: 1;
+        padding: 22px;
+        max-width: 940px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 16px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      }
+      h2 {
+        color: var(--accent);
+        font-size: 19px;
+        margin-top: 0;
+      }
+      h3 {
+        font-size: 15px;
+        margin: 8px 0;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 12px;
+        border-radius: 9px;
+        background: var(--input);
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-size: 15px;
+        margin: 6px 0;
+        font-family: inherit;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--accent);
+      }
+      button.action {
+        background: var(--primary);
+        color: #fff;
+        border: 0;
+        padding: 12px 18px;
+        border-radius: 9px;
+        cursor: pointer;
+        font-weight: bold;
+        margin: 6px 4px 6px 0;
+        font-size: 14px;
+      }
+      button.action:hover {
+        background: var(--primary-hover);
+      }
+      button.secondary {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--border);
+        padding: 10px 14px;
+        border-radius: 9px;
+        cursor: pointer;
+        font-size: 13px;
+        margin: 4px 2px;
+      }
+      button.secondary:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .result-box {
+        position: relative;
+        margin-top: 12px;
+      }
+      .result {
+        background: var(--res-bg);
+        color: var(--res-text);
+        padding: 14px 14px 14px 70px;
+        border-radius: 10px;
+        white-space: pre-wrap;
+        line-height: 2;
+        overflow-wrap: anywhere;
+        border: 1px solid rgba(119, 237, 193, 0.25);
+      }
+      .result.error {
+        background: var(--err-bg);
+        color: var(--err-text);
+        border-color: rgba(255, 157, 176, 0.3);
+      }
+      .copy-btn {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: rgba(0, 0, 0, 0.25);
+        color: #fff;
+        border: 0;
+        padding: 5px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 11px;
+      }
+      body.light .copy-btn {
+        background: rgba(0, 0, 0, 0.65);
+      }
+      .small {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.9;
+      }
+      .page {
+        display: none !important;
+      }
+      .page.active {
+        display: block !important;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .calc-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 7px;
+        margin-top: 8px;
+      }
+      .calc-grid button {
+        margin: 0;
+        padding: 13px 6px;
+        font-size: 15px;
+      }
+      .calc-grid button.op {
+        background: #1e3a5f;
+      }
+      body.light .calc-grid button.op {
+        background: #0369a1;
+      }
+      .calc-grid button.danger {
+        background: #9f1239;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 8px 0;
+      }
+      .tag {
+        background: var(--input);
+        border: 1px solid var(--border);
+        color: var(--accent);
+        padding: 6px 11px;
+        border-radius: 20px;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      .tag:hover {
+        background: var(--primary);
+        color: #fff;
+      }
+      canvas {
+        width: 100%;
+        max-width: 100%;
+        background: var(--input);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        display: block;
+        touch-action: none;
+      }
+      footer {
+        text-align: center;
+        color: var(--muted);
+        padding: 25px;
+        font-size: 12px;
+      }
+      @media (max-width: 720px) {
+        .layout {
+          display: block;
+        }
+        aside {
+          width: 100%;
+          display: flex;
+          overflow-x: auto;
+          gap: 6px;
+          padding: 10px;
+          border-left: 0;
+          border-bottom: 1px solid var(--border);
+        }
+        aside button {
+          min-width: max-content;
+          width: auto;
+          padding: 10px 13px;
+        }
+        main {
+          padding: 14px;
+        }
+        .card {
+          padding: 15px;
+        }
+        .grid-2,
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <h1>∑ ریاضی‌یار</h1>
+        <p>دستیار هوشمند محاسبات و حل مسائل ریاضی</p>
+      </div>
+      <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">
+        ☀️ حالت روشن
+      </button>
+    </header>
+
+    <div class="layout">
+      <aside id="sidebar">
+        <button class="active" data-target="home" onclick="show('home', this)">
+          🏠 صفحه اصلی
+        </button>
+        <button data-target="equation" onclick="show('equation', this)">
+          📐 حل معادله
+        </button>
+        <button data-target="gcd" onclick="show('gcd', this)">
+          🔢 ک.م.م و ب.م.م
+        </button>
+        <button data-target="fraction" onclick="show('fraction', this)">
+          ➗ کسرها
+        </button>
+        <button data-target="percent" onclick="show('percent', this)">
+          ٪ درصد
+        </button>
+        <button data-target="power" onclick="show('power', this)">
+          √ توان و جذر
+        </button>
+        <button data-target="quadratic" onclick="show('quadratic', this)">
+          📈 معادله درجه دوم
+        </button>
+        <button data-target="geometry" onclick="show('geometry', this)">
+          📏 هندسه
+        </button>
+        <button data-target="prime" onclick="show('prime', this)">
+          🔍 اعداد اول
+        </button>
+        <button data-target="calculator" onclick="show('calculator', this)">
+          🧮 ماشین‌حساب
+        </button>
+        <button data-target="proof" onclick="show('proof', this)">
+          📜 اثبات قضایا
+        </button>
+        <button data-target="graph" onclick="show('graph', this)">
+          📊 رسم نمودار
+        </button>
+        <button data-target="stats" onclick="show('stats', this)">
+          📉 آمار و احتمال
+        </button>
+        <button data-target="convert" onclick="show('convert', this)">
+          🔄 تبدیل واحد
+        </button>
+      </aside>
+
+      <main>
+        <!-- صفحه اصلی -->
+        <section id="home" class="page active">
+          <div class="card">
+            <h2>به ریاضی‌یار خوش آمدی! 👋</h2>
+            <p>
+              اینجا می‌توانی مسائل ریاضی را محاسبه کنی و راه‌حل آن‌ها را ببینی.
+            </p>
+            <p class="small">
+              از منوی کنار صفحه ابزار موردنظرت را انتخاب کن. اعداد فارسی (۰ تا
+              ۹) هم در تمام بخش‌ها پشتیبانی می‌شوند.
+            </p>
+          </div>
+          <div class="card">
+            <h3>امکانات ریاضی‌یار</h3>
+            <div class="grid-2">
+              <div>
+                <p>✓ حل معادلات خطی و درجه دوم</p>
+                <p>✓ محاسبه ک.م.م و ب.م.م</p>
+                <p>✓ محاسبات کسر و درصد</p>
+                <p>✓ توان، جذر و هندسه</p>
+                <p>✓ تشخیص اعداد اول</p>
+                <p>✓ ماشین‌حساب علمی</p>
+              </div>
+              <div>
+                <p>✓ اثبات قضایا و مفاهیم ریاضی (π، √2، فیثاغورس و...)</p>
+                <p>✓ رسم نمودار توابع با قابلیت زوم و ذخیره تصویر</p>
+                <p>✓ آمار توصیفی، احتمال و ترکیبیات</p>
+                <p>✓ تبدیل واحدهای طول، مساحت، حجم، زاویه، دما، سرعت و جرم</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- حل معادله خطی -->
+        <section id="equation" class="page">
+          <div class="card">
+            <h2>حل معادله خطی</h2>
+            <p class="small">معادله را به شکل ax+b=c وارد کن.</p>
+            <input id="ea" type="text" placeholder="ضریب x (مثلاً 2)" />
+            <input id="eb" type="text" placeholder="عدد ثابت (مثلاً 6)" />
+            <input id="ec" type="text" placeholder="طرف راست (مثلاً 14)" />
+            <button class="action" onclick="linear()">حل معادله</button>
+            <div id="er"></div>
+          </div>
+        </section>
+
+        <!-- ک.م.م و ب.م.م -->
+        <section id="gcd" class="page">
+          <div class="card">
+            <h2>ک.م.م و ب.م.م چند عدد</h2>
+            <p class="small">اعداد را با فاصله یا ویرگول جدا کن.</p>
+            <input id="nums" value="12,18,24" placeholder="مثلاً 12,18,24" />
+            <button class="action" onclick="gcdCalc()">محاسبه</button>
+            <div id="gr"></div>
+          </div>
+        </section>
+
+        <!-- کسرها -->
+        <section id="fraction" class="page">
+          <div class="card">
+            <h2>ماشین‌حساب کسرها</h2>
+            <div class="grid-2">
+              <div>
+                <h3>کسر اول</h3>
+                <input id="a1" type="text" placeholder="صورت" /><input
+                  id="b1"
+                  type="text"
+                  placeholder="مخرج"
+                />
+              </div>
+              <div>
+                <h3>کسر دوم</h3>
+                <input id="a2" type="text" placeholder="صورت" /><input
+                  id="b2"
+                  type="text"
+                  placeholder="مخرج"
+                />
+              </div>
+            </div>
+            <select id="op">
+              <option value="+">جمع +</option>
+              <option value="-">تفریق −</option>
+              <option value="*">ضرب ×</option>
+              <option value="/">تقسیم ÷</option>
+            </select>
+            <button class="action" onclick="fraction()">محاسبه کسر</button>
+            <div id="fr"></div>
+          </div>
+        </section>
+
+        <!-- درصد -->
+        <section id="percent" class="page">
+          <div class="card">
+            <h2>محاسبه درصد</h2>
+            <input id="pv" type="text" placeholder="عدد اصلی" />
+            <input id="pp" type="text" placeholder="درصد موردنظر" />
+            <button class="action" onclick="percent()">محاسبه</button>
+            <div id="pr"></div>
+          </div>
+        </section>
+
+        <!-- توان و جذر -->
+        <section id="power" class="page">
+          <div class="card">
+            <h2>توان و جذر</h2>
+            <input id="base" type="text" placeholder="عدد پایه" />
+            <input id="exp" type="text" placeholder="توان" />
+            <button class="action" onclick="power()">محاسبه توان</button>
+            <div id="powr"></div>
+            <hr style="border-color: var(--border); margin: 18px 0" />
+            <input id="root" type="text" placeholder="عدد زیر رادیکال" />
+            <button class="action" onclick="rootCalc()">محاسبه جذر</button>
+            <div id="rr"></div>
+          </div>
+        </section>
+
+        <!-- معادله درجه دوم -->
+        <section id="quadratic" class="page">
+          <div class="card">
+            <h2>حل معادله درجه دوم</h2>
+            <p class="small">معادله به شکل ax² + bx + c = 0</p>
+            <input id="qa" type="text" placeholder="ضریب a" />
+            <input id="qb" type="text" placeholder="ضریب b" />
+            <input id="qc" type="text" placeholder="عدد c" />
+            <button class="action" onclick="quadratic()">حل معادله</button>
+            <div id="qr"></div>
+          </div>
+        </section>
+
+        <!-- هندسه -->
+        <section id="geometry" class="page">
+          <div class="card">
+            <h2>محاسبه هندسه</h2>
+            <select id="shape" onchange="shapeFields()">
+              <option value="rect">مستطیل</option>
+              <option value="square">مربع</option>
+              <option value="circle">دایره</option>
+              <option value="triangle_bh">مثلث (با قاعده و ارتفاع)</option>
+              <option value="triangle_3s">مثلث (با سه ضلع - فرمول هرون)</option>
+            </select>
+            <div id="shapeinputs"></div>
+            <button class="action" onclick="geometry()">محاسبه</button>
+            <div id="geomr"></div>
+          </div>
+        </section>
+
+        <!-- اعداد اول -->
+        <section id="prime" class="page">
+          <div class="card">
+            <h2>تشخیص عدد اول و تجزیه</h2>
+            <input id="pn" type="text" placeholder="یک عدد صحیح مثبت" />
+            <button class="action" onclick="prime()">بررسی عدد</button>
+            <div id="prr"></div>
+          </div>
+        </section>
+
+        <!-- ماشین حساب علمی -->
+        <section id="calculator" class="page">
+          <div class="card">
+            <h2>ماشین‌حساب علمی</h2>
+            <input
+              id="display"
+              placeholder="عبارت ریاضی"
+              style="font-size: 20px; direction: ltr; text-align: left"
+              onkeydown="if (event.key === 'Enter') calculate();"
+            />
+            <div class="calc-grid">
+              <button class="action" onclick="put('7')">7</button>
+              <button class="action" onclick="put('8')">8</button>
+              <button class="action" onclick="put('9')">9</button>
+              <button class="action op" onclick="put('/')">÷</button>
+              <button class="action" onclick="put('4')">4</button>
+              <button class="action" onclick="put('5')">5</button>
+              <button class="action" onclick="put('6')">6</button>
+              <button class="action op" onclick="put('*')">×</button>
+              <button class="action" onclick="put('1')">1</button>
+              <button class="action" onclick="put('2')">2</button>
+              <button class="action" onclick="put('3')">3</button>
+              <button class="action op" onclick="put('-')">−</button>
+              <button class="action" onclick="put('0')">0</button>
+              <button class="action" onclick="put('.')">.</button>
+              <button class="action" onclick="put('(')">(</button>
+              <button class="action" onclick="put(')')">)</button>
+              <button class="action op" onclick="put('+')">+</button>
+              <button class="action op" onclick="put('^')">xʸ</button>
+              <button class="action op" onclick="put('sqrt(')">√</button>
+              <button class="action op" onclick="put('!')">n!</button>
+              <button class="action op" onclick="put('sin(')">sin</button>
+              <button class="action op" onclick="put('cos(')">cos</button>
+              <button class="action op" onclick="put('tan(')">tan</button>
+              <button class="action op" onclick="put('ln(')">ln</button>
+              <button class="action op" onclick="put('log(')">log10</button>
+              <button class="action op" onclick="put('pi')">π</button>
+              <button class="action danger" onclick="backspace()">⌫</button>
+              <button
+                class="action danger"
+                onclick="document.getElementById('display').value = ''"
+              >
+                C
+              </button>
+            </div>
+            <button
+              class="action"
+              style="width: 100%; margin-top: 10px; font-size: 16px"
+              onclick="calculate()"
+            >
+              = محاسبه
+            </button>
+            <div id="calcr"></div>
+            <div id="calcHistory" class="small" style="margin-top: 10px"></div>
+            <p class="small">توابع مثلثاتی برحسب رادیان هستند.</p>
+          </div>
+        </section>
+
+        <!-- اثبات قضایا -->
+        <section id="proof" class="page">
+          <div class="card">
+            <h2>📜 اثبات قضایا و مفاهیم ریاضی</h2>
+            <p class="small">
+              نام قضیه یا مفهوم ریاضی را بنویس (یا از نمونه‌های آماده انتخاب کن)
+              تا اثبات گام‌به‌گام آن نمایش داده شود.
+            </p>
+            <input
+              id="proofQuery"
+              placeholder="مثلاً: گنگ بودن عدد پی، قضیه فیثاغورس، گنگ بودن رادیکال ۲..."
+            />
+            <select id="proofLevel">
+              <option value="standard">سطح توضیح: استاندارد و آموزشی</option>
+              <option value="intuitive">سطح توضیح: ساده و شهودی</option>
+              <option value="formal">سطح توضیح: دقیق و دانشگاهی</option>
+            </select>
+            <div class="tags">
+              <span class="tag" onclick="setProof('گنگ بودن عدد پی (π)')"
+                >گنگ بودن عدد پی (π)</span
+              >
+              <span class="tag" onclick="setProof('قضیه فیثاغورس')"
+                >قضیه فیثاغورس</span
+              >
+              <span class="tag" onclick="setProof('گنگ بودن √2')"
+                >گنگ بودن √2</span
+              >
+              <span
+                class="tag"
+                onclick="setProof('بی‌نهایت بودن اعداد اول (قضیه اقلیدس)')"
+                >بی‌نهایت بودن اعداد اول</span
+              >
+              <span
+                class="tag"
+                onclick="setProof('مجموع زوایای داخلی مثلث ۱۸۰ درجه است')"
+                >مجموع زوایای مثلث</span
+              >
+              <span
+                class="tag"
+                onclick="setProof('فرمول مجموع n عدد طبیعی اول (گاوس)')"
+                >جمع اعداد ۱ تا n</span
+              >
+              <span class="tag" onclick="setProof('اتحاد اویلر e^(iπ) + 1 = 0')"
+                >اتحاد اویلر</span
+              >
+              <span class="tag" onclick="setProof('قضیه تالس')">قضیه تالس</span>
+            </div>
+            <button class="action" onclick="proveTheorem()">
+              نمایش اثبات کامل
+            </button>
+            <div id="proofResult"></div>
+          </div>
+        </section>
+
+        <!-- رسم نمودار -->
+        <section id="graph" class="page">
+          <div class="card">
+            <h2>📊 رسم نمودار توابع</h2>
+            <p class="small">
+              عبارت را برحسب <code>x</code> بنویس (مثلاً:
+              <code>x^2 - 4</code> یا <code>sin(x)*2</code> یا
+              <code>2*x + 1</code>).
+            </p>
+            <div class="grid-2">
+              <div>
+                <label class="small" style="color: #38bdf8"
+                  >تابع اول f(x) (آبی):</label
+                >
+                <input
+                  id="fn1"
+                  value="x^2 - 4"
+                  style="direction: ltr; text-align: left"
+                />
+              </div>
+              <div>
+                <label class="small" style="color: #f472b6"
+                  >تابع دوم g(x) (اختیاری - صورتی):</label
+                >
+                <input
+                  id="fn2"
+                  value="x + 2"
+                  placeholder="مثلاً sin(x)"
+                  style="direction: ltr; text-align: left"
+                />
+              </div>
+            </div>
+            <div style="margin: 6px 0">
+              <button class="action" onclick="drawGraph()">رسم نمودار</button>
+              <button class="secondary" onclick="zoomGraph(1.25)">
+                بزرگ‌نمایی +
+              </button>
+              <button class="secondary" onclick="zoomGraph(0.8)">
+                کوچک‌نمایی −
+              </button>
+              <button class="secondary" onclick="resetGraph()">
+                بازنشانی نما
+              </button>
+              <button class="secondary" onclick="saveGraph()">
+                ذخیره تصویر PNG
+              </button>
+            </div>
+            <canvas id="plotCanvas" width="840" height="430"></canvas>
+            <div id="graphInfo" class="small" style="margin-top: 8px">
+              برای جابه‌جایی نمودار، آن را بکشید و برای زوم از چرخ‌دنده ماوس
+              استفاده کنید.
+            </div>
+          </div>
+        </section>
+
+        <!-- آمار و احتمال -->
+        <section id="stats" class="page">
+          <div class="card">
+            <h2>📉 آمار توصیفی</h2>
+            <p class="small">داده‌های عددی را با فاصله یا ویرگول وارد کن.</p>
+            <input
+              id="statsData"
+              value="12, 15, 18, 15, 20, 22, 25, 15, 30"
+              placeholder="مثلاً 10, 14, 18, 20"
+            />
+            <button class="action" onclick="calcStats()">
+              محاسبه شاخص‌های آماری
+            </button>
+            <div id="statsRes"></div>
+            <canvas
+              id="statsCanvas"
+              width="800"
+              height="220"
+              style="margin-top: 12px; display: none"
+            ></canvas>
+          </div>
+          <div class="card">
+            <h2>🎲 احتمال و ترکیبیات</h2>
+            <div class="grid-3">
+              <div>
+                <label class="small">تعداد کل (n):</label
+                ><input id="combN" type="text" value="10" />
+              </div>
+              <div>
+                <label class="small">تعداد انتخاب (r):</label
+                ><input id="combR" type="text" value="3" />
+              </div>
+              <div>
+                <label class="small">احتمال موفقیت p (بین ۰ و ۱):</label
+                ><input id="probP" type="text" value="0.5" />
+              </div>
+            </div>
+            <button class="action" onclick="calcProb()">
+              محاسبه ترکیب، جایگشت و دوجمله‌ای
+            </button>
+            <div id="probRes"></div>
+          </div>
+        </section>
+
+        <!-- تبدیل واحد -->
+        <section id="convert" class="page">
+          <div class="card">
+            <h2>🔄 تبدیل واحدهای ریاضی و فیزیک</h2>
+            <label class="small">دسته‌بندی:</label>
+            <select id="convCat" onchange="updateConvUnits()">
+              <option value="angle">زاویه (درجه، رادیان، گراد)</option>
+              <option value="length">
+                طول (متر، کیلومتر، سانتی‌متر، اینچ، فوت، مایل)
+              </option>
+              <option value="area">
+                مساحت (متر مربع، هکتار، کیلومتر مربع، فوت مربع)
+              </option>
+              <option value="volume">
+                حجم (لیتر، میلی‌لیتر، متر مکعب، گالن)
+              </option>
+              <option value="temp">دما (سلسیوس، فارنهایت، کلوین)</option>
+              <option value="speed">
+                سرعت (متر بر ثانیه، کیلومتر بر ساعت، مایل بر ساعت)
+              </option>
+              <option value="mass">
+                جرم (کیلوگرم، گرم، میلی‌گرم، تن، پوند)
+              </option>
+            </select>
+            <div class="grid-3" style="align-items: end">
+              <div>
+                <label class="small">مقدار:</label
+                ><input
+                  id="convVal"
+                  type="text"
+                  value="180"
+                  oninput="doConvert()"
+                />
+              </div>
+              <div>
+                <label class="small">از واحد:</label
+                ><select id="convFrom" onchange="doConvert()"></select>
+              </div>
+              <div>
+                <label class="small">به واحد:</label
+                ><select id="convTo" onchange="doConvert()"></select>
+              </div>
+            </div>
+            <button class="secondary" onclick="swapConv()">
+              ⇄ جابه‌جایی واحدها
+            </button>
+            <div id="convRes"></div>
+          </div>
+        </section>
+
+        <footer>ریاضی‌یار | همراه همیشگی یادگیری ریاضی ❤️</footer>
+      </main>
+    </div>
+
+    <script>
+      // تبدیل اعداد فارسی و عربی به انگلیسی
+      function toEnDigits(str) {
+        return String(str)
+          .replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+          .replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+          .replace(/٫/g, ".");
+      }
+
+      function getNum(id) {
+        const el = document.getElementById(id);
+        if (!el) return NaN;
+        const raw = toEnDigits(el.value).trim();
+        if (raw === "") return NaN;
+        return Number(raw);
+      }
+
+      function fmt(n) {
+        if (!Number.isFinite(n)) return String(n);
+        if (Math.abs(n) < 1e-12) return "0";
+        return Number(n.toFixed(8)).toString();
+      }
+
+      function show(id, btn) {
+        document
+          .querySelectorAll(".page")
+          .forEach((x) => x.classList.remove("active"));
+        const target = document.getElementById(id);
+        if (target) target.classList.add("active");
+        document
+          .querySelectorAll("aside button")
+          .forEach((x) => x.classList.remove("active"));
+        if (btn) btn.classList.add("active");
+        if (id === "graph") setTimeout(drawGraph, 30);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function out(id, s, isError = false) {
+        const box = document.getElementById(id);
+        const uid = "res_" + Math.random().toString(36).slice(2, 8);
+        box.innerHTML = `<div class="result-box">
+    <button class="copy-btn" onclick="copyText('${uid}', this)">کپی</button>
+    <div id="${uid}" class="result ${isError ? "error" : ""}">${s}</div>
+  </div>`;
+      }
+
+      function copyText(id, btn) {
+        const text = document.getElementById(id).innerText;
+        navigator.clipboard.writeText(text).then(() => {
+          btn.innerText = "کپی شد ✓";
+          setTimeout(() => (btn.innerText = "کپی"), 1500);
+        });
+      }
+
+      function toggleTheme() {
+        document.body.classList.toggle("light");
+        document.getElementById("themeBtn").innerText =
+          document.body.classList.contains("light")
+            ? "🌙 حالت تیره"
+            : "☀️ حالت روشن";
+        if (document.getElementById("graph").classList.contains("active"))
+          drawGraph();
+      }
+
+      // ---------------- بخش اثبات قضایا ----------------
+      const PROOFS_DB = [
+        {
+          keys: ["پی", "pi", "π", "گنگ بودن پی", "عدد پی"],
+          title: "اثبات گنگ بودن عدد پی (π) — روش ایوان نیون (Ivan Niven)",
+          intuitive: `شهود اصلی اثبات این است: فرض می‌کنیم عدد π گویا باشد، یعنی بتوان آن را به شکل کسر p/q نوشت. سپس یک تابع چندجمله‌ای بسیار خاص می‌سازیم که با استفاده از انتگرال‌گیری روی بازه [0, π]، مقداری بین 0 و 1 تولید می‌کند؛ اما هم‌زمان محاسبات جبری نشان می‌دهد این انتگرال باید یک «عدد صحیح» باشد! چون هیچ عدد صحیحی بین 0 و 1 وجود ندارد، فرض اولیه (گویا بودن π) باطل می‌شود.`,
+          standard: `قضیه: عدد π گنگ است (نمی‌توان آن را به صورت نسبت دو عدد صحیح نوشت).\n\nگام ۱ (فرض خلف): فرض کنید π گویا باشد؛ یعنی اعداد صحیح مثبت a و b وجود دارند که π = a/b.\n\nگام ۲ (تعریف چندجمله‌ای کمکی): برای یک عدد طبیعی بزرگ n، تابع زیر را تعریف می‌کنیم:\nf(x) = [xⁿ (a − bx)ⁿ] / n!\n\nگام ۳ (بررسی مقادیر در مرزها): با بسط دوجمله‌ای، تمام توان‌های x در f(x) بین n و 2n هستند. بنابراین تمام مشتقات f⁽ᵏ⁾(0) اعداد صحیح هستند. از طرفی چون f(x) = f(π − x)، تمام مشتقات f⁽ᵏ⁾(π) نیز اعداد صحیح خواهند بود.\n\nگام ۴ (ساخت انتگرال): تابع F(x) = f(x) − f''(x) + f⁽⁴⁾(x) − ... + (-1)ⁿ f⁽²ⁿ⁾(x) را در نظر بگیرید. با مشتق‌گیری داریم:\nd/dx [F'(x)sin(x) − F(x)cos(x)] = (F''(x) + F(x))sin(x) = f(x)sin(x)\nبنابراین:\n∫₀^π f(x)sin(x) dx = F(π) + F(0)\nکه مجموع دو عدد صحیح است؛ پس حاصل انتگرال یک عدد صحیح است.\n\nگام ۵ (تناقض): برای 0 < x < π داریم 0 < f(x)sin(x) < (πⁿ aⁿ)/n!. وقتی n به اندازه کافی بزرگ انتخاب شود، مقدار این انتگرال اکیداً بین 0 و 1 قرار می‌گیرد. وجود یک عدد صحیح بین 0 و 1 غیرممکن است؛ پس π گنگ است. ∎`,
+          formal: `برهان نیون (۱۹۴۷): فرض کنید π = a/b با a,b ∈ ℤ⁺. چندجمله‌ای f(x) = xⁿ(a−bx)ⁿ/n! را در نظر می‌گیریم. برای هر k ≥ 0، f⁽ᵏ⁾(0) ∈ ℤ و به دلیل تقارن f(π−x)=f(x)، f⁽ᵏ⁾(π) ∈ ℤ. با تعریف F(x) = ∑_{j=0}^n (-1)ʲ f⁽²ʲ⁾(x)، داریم F'' + F = f. طبق قضیه اساسی حساب دیفرانسیل و انتگرال، I_n = ∫₀^π f(x)sin(x)dx = [F'(x)sin(x) - F(x)cos(x)]₀^π = F(π) + F(0) ∈ ℤ. از سوی دیگر، روی (0, π)، 0 < f(x)sin(x) ≤ (πa)ⁿ/n! و از آنجا که lim_{n→∞} (πa)ⁿ/n! = 0، برای n بزرگ داریم 0 < I_n < 1 که با I_n ∈ ℤ در تناقض است. ∎`,
+        },
+        {
+          keys: ["فیثاغورس", "pythagoras", "وتر", "قائم"],
+          title: "اثبات قضیه فیثاغورس (a² + b² = c²)",
+          intuitive: `چهار مثلث قائم‌الزاویه هم‌نهشت با اضلاع a, b و وتر c را طوری کنار هم بچینید که یک مربع بزرگ به ضلع (a + b) بسازند. در وسط این شکل، یک مربع خالی به ضلع c ایجاد می‌شود. مساحت کل مربع بزرگ برابر است با مساحت مربع وسط (c²) به اضافه مساحت ۴ مثلث. با ساده کردن طرفین، رابطه a² + b² = c² به دست می‌آید.`,
+          standard: `قضیه: در هر مثلث قائم‌الزاویه، مربع وتر برابر مجموع مربعات دو ضلع دیگر است (a² + b² = c²).\n\nگام ۱: مربعی به ضلع (a + b) رسم می‌کنیم. مساحت کل آن برابر است با:\nS_total = (a + b)² = a² + 2ab + b²\n\nگام ۲: روی هر ضلع مربع بزرگ، نقطه‌ای به فاصله a از یک رأس و b از رأس دیگر انتخاب کرده و نقاط متوالی را به هم وصل می‌کنیم. چهار مثلث قائم‌الزاویه با اضلاع a و b و وتر c در گوشه‌ها تشکیل می‌شود.\n\nگام ۳: چهارضلعی وسط دارای چهار ضلع برابر c است و چون مجموع دو زاویه حاده مثلث ۹۰ درجه است، زوایای داخلی این چهارضلعی نیز ۹۰ درجه (مربع به ضلع c) خواهند بود.\n\nگام ۴: مساحت مربع بزرگ را از جمع اجزای داخلی آن می‌نویسیم:\nS_total = مساحت مربع وسط + ۴ × (مساحت هر مثلث)\n(a + b)² = c² + 4 × (1/2 ab)\na² + 2ab + b² = c² + 2ab\nبا حذف 2ab از دو طرف: a² + b² = c². ∎`,
+          formal: `فرض کنید △ABC در C قائم‌الزاویه باشد (BC=a, AC=b, AB=c). ارتفاع CH را بر وتر AB رسم می‌کنیم. مثلث‌های △ACH و △CBH با مثلث اصلی △ABC متشابه هستند (حالت ز.ز). از تشابه △ACH ~ △ABC داریم b/c = AH/b ⇒ b² = c·AH. از تشابه △CBH ~ △ABC داریم a/c = BH/a ⇒ a² = c·BH. با جمع دو تساوی: a² + b² = c(AH + BH) = c·c = c². ∎`,
+        },
+        {
+          keys: ["رادیکال 2", "√2", "جذر 2", "گنگ بودن 2"],
+          title: "اثبات گنگ بودن √2 (برهان خلف کلاسیک)",
+          intuitive: `اگر √2 یک کسر ساده شده (ساده‌نشدنی) مثل p/q باشد، آن‌گاه p² = 2q² می‌شود؛ یعنی p² زوج است پس خود p هم زوج است. اگر p زوج باشد (مثلاً 2k)، با جایگذاری در رابطه می‌بینیم q² هم زوج می‌شود و در نتیجه q هم زوج است! زوج بودن هم‌زمان صورت و مخرج یعنی کسر ساده‌نشدنی نبوده که تناقض است.`,
+          standard: `قضیه: عدد √2 گنگ است.\n\nگام ۱ (فرض خلف): فرض کنید √2 گویا باشد. پس می‌توان آن را به صورت کسر تحویل‌ناپذیر p/q نوشت که در آن p و q اعداد صحیح بدون عامل مشترک (ب.م.م = ۱) و q ≠ 0 هستند.\n\nگام ۲: دو طرف تساوی √2 = p/q را به توان ۲ می‌رسانیم:\n2 = p² / q²  ⇒  p² = 2q²\n\nگام ۳: چون 2q² عددی زوج است، پس p² زوج است. مربع یک عدد فرد همیشه فرد است، بنابراین خود p نیز باید زوج باشد. پس می‌توان نوشت p = 2k.\n\nگام ۴: مقدار p = 2k را در معادله جایگذاری می‌کنیم:\n(2k)² = 2q²  ⇒  4k² = 2q²  ⇒  q² = 2k²\n\nگام ۵ (تناقض): طبق همان استدلال، q² زوج است و در نتیجه q نیز زوج است. بنابراین هم p و هم q بر ۲ بخش‌پذیرند که با فرض تحویل‌ناپذیر بودن کسر p/q در تناقض است. پس √2 گنگ است. ∎`,
+          formal: `فرض کنید √2 ∈ ℚ. آن‌گاه ∃ p,q ∈ ℤ⁺ با gcd(p,q)=1 به‌طوری‌که p² = 2q². طبق لم اقلیدس، از آنجا که 2 | p² و 2 عددی اول است، نتیجه می‌شود 2 | p. پس p = 2k برای k ∈ ℤ⁺. با جایگذاری، 4k² = 2q² ⇒ q² = 2k²، که به طریق مشابه نتیجه می‌دهد 2 | q. این امر با gcd(p,q)=1 متناقض است. ∎`,
+        },
+        {
+          keys: ["اعداد اول", "اقلیدس", "بی نهایت", "بینهایت"],
+          title: "قضیه اقلیدس: بی‌نهایت عدد اول وجود دارد",
+          intuitive: `فرض کنید تعداد اعداد اول محدود باشد و همه آن‌ها را در یک لیست بنویسید. حالا همه اعداد این لیست را در هم ضرب کنید و عدد ۱ را به حاصل اضافه کنید! عدد جدید به هیچ‌کدام از اعداد اول لیست بخش‌پذیر نیست (چون همیشه باقی‌مانده ۱ می‌آورد). پس یا خودش اول است یا عامل اول جدیدی دارد که در لیست نبوده!`,
+          standard: `قضیه: مجموعه اعداد اول نامتناهی است.\n\nگام ۱ (فرض خلف): فرض کنید تعداد اعداد اول متناهی باشد و تمام آن‌ها را به صورت زیر فهرست کنیم:\np₁, p₂, p₃, ..., pₙ\n\nگام ۲ (ساخت عدد جدید): عدد N را به صورت حاصل‌ضرب تمام این اعداد اول به اضافه ۱ تعریف می‌کنیم:\nN = (p₁ × p₂ × p₃ × ... × pₙ) + 1\n\nگام ۳: از آنجا که N > 1 است، طبق قضیه اساسی حساب، N حداقل یک مقسوم‌علیه اول دارد (که می‌توانیم آن را q بنامیم).\n\nگام ۴ (تناقض): اگر q یکی از اعداد اول لیست ما (pᵢ) باشد، آن‌گاه q هم N را عاد می‌کند و هم حاصل‌ضرب (p₁ × ... × pₙ) را؛ بنابراین باید تفاضل آن‌ها یعنی عدد ۱ را نیز عاد کند! اما هیچ عدد اولی ۱ را عاد نمی‌کند.\n\nنتیجه: q یک عدد اول جدید است که در فهرست اولیه نبود. پس تعداد اعداد اول بی‌نهایت است. ∎`,
+          formal: `فرض کنید P = {p₁, ..., pₙ} مجموعه متناهی تمام اعداد اول باشد. N = 1 + ∏_{i=1}^n pᵢ را در نظر بگیرید. چون N ≥ 2، عامل اولی چون p | N وجود دارد. اگر p ∈ P باشد، p | (N − ∏_{i=1}^n pᵢ) = 1 که غیرممکن است. لذا p ∉ P و مجموعه اعداد اول نامتناهی است. ∎`,
+        },
+        {
+          keys: ["مثلث", "180", "زوایای مثلث", "زاویه"],
+          title: "اثبات اینکه مجموع زوایای داخلی مثلث ۱۸۰ درجه است",
+          intuitive: `از رأس بالایی مثلث، خطی موازی با ضلع پایینی (قاعده) بکشید. زاویه‌های کنار این خط با زاویه‌های پایین مثلث برابر می‌شوند (زاویه‌های متبادله داخلی). حالا هر سه زاویه مثلث کنار هم روی یک خط راست قرار گرفته‌اند و زاویه نیم‌صفحه یا خط راست همیشه ۱۸۰ درجه است.`,
+          standard: `قضیه: مجموع زوایای داخلی هر مثلث برابر ۱۸۰ درجه (π رادیان) است.\n\nگام ۱: مثلث دلخواه ABC را با زوایای داخلی α, β, γ در نظر بگیرید.\n\nگام ۲: از رأس A خطی مانند d موازی با ضلع مقابل (BC) رسم می‌کنیم.\n\nگام ۳: خط AB دو خط موازی d و BC را قطع می‌کند؛ بنابراین زاویه بین خط d و ضلع AB با زاویه داخلی B (یعنی β) برابر است (متبادله داخلی).\n\nگام ۴: به طور مشابه، خط AC دو خط موازی d و BC را قطع می‌کند؛ پس زاویه دیگر بین خط d و ضلع AC با زاویه داخلی C (یعنی γ) برابر است.\n\nگام ۵: سه زاویه β، α و γ در رأس A تشکیل یک زاویه نیم‌صفحه روی خط راست d می‌دهند. پس:\nα + β + γ = 180°. ∎`,
+          formal: `در فضای اقلیدسی، خط L موازی با BC از نقطه A (طبق اصل توازی اقلیدس) منحصربه‌فرد است. با توجه به مورب‌های AB و AC و برابری زوایای متبادله داخلی در خطوط موازی، داریم ∠DAB = ∠ABC و ∠EAC = ∠ACB. از آنجا که D, A, E هم‌خط هستند، ∠DAB + ∠BAC + ∠EAC = 180° ⇒ ∠ABC + ∠BAC + ∠ACB = 180°. ∎`,
+        },
+        {
+          keys: ["گاوس", "1 تا n", "مجموع اعداد", "سری حسابی"],
+          title: "اثبات فرمول مجموع n عدد طبیعی اول: S = n(n+1)/2",
+          intuitive: `اعداد ۱ تا n را یک بار از کوچک به بزرگ و زیر آن یک بار از بزرگ به کوچک بنویسید و ستون‌به‌ستون جمع کنید. هر ستون برابر (n + 1) می‌شود و چون n ستون داریم، مجموع دو ردیف برابر n(n+1) است؛ پس مجموع یک ردیف نصف آن است.`,
+          standard: `قضیه: 1 + 2 + 3 + ... + n = n(n + 1) / 2\n\nگام ۱ (روش گاوس): مجموع را به دو شکل صعودی و نزولی می‌نویسیم:\nS = 1 + 2 + 3 + ... + (n − 1) + n\nS = n + (n − 1) + (n − 2) + ... + 2 + 1\n\nگام ۲: دو معادله را جمله‌به‌جمله با هم جمع می‌کنیم:\n2S = (n + 1) + (n + 1) + (n + 1) + ... + (n + 1)\n\nگام ۳: از آنجا که تعداد جملات برابر n است، عبارت (n + 1) دقیقاً n بار تکرار شده است:\n2S = n(n + 1)\n\nگام ۴: با تقسیم طرفین بر ۲ داریم:\nS = n(n + 1) / 2. ∎`,
+          formal: `اثبات با استقرای ریاضی: برای n=1 داریم 1 = 1(2)/2 (برقرار). فرض استقرا: ∑_{k=1}^m k = m(m+1)/2. برای m+1 داریم:\n∑_{k=1}^{m+1} k = [m(m+1)/2] + (m+1) = (m+1)(m/2 + 1) = (m+1)(m+2)/2.\nحکم برای تمام n ∈ ℕ برقرار است. ∎`,
+        },
+        {
+          keys: ["اویلر", "euler", "e^(iπ)", "مختلط"],
+          title: "اثبات اتحاد اویلر: e^(iπ) + 1 = 0",
+          intuitive: `با بسط سری تیلور توابع eˣ و sin(x) و cos(x) و جایگذاری ix به جای x، جملات حقیقی دقیقاً سری cos(x) و جملات موهومی دقیقاً سری sin(x) را می‌سازند. این فرمول اویلر را می‌دهد و با قرار دادن x = π به اتحاد مشهور e^(iπ) + 1 = 0 می‌رسیم.`,
+          standard: `قضیه: e^(iπ) + 1 = 0\n\nگام ۱: بسط مک‌لورن (تیلور حول صفر) تابع نمایی را می‌نویسیم:\neˣ = 1 + x + x²/2! + x³/3! + x⁴/4! + ...\n\nگام ۲: به جای x مقدار ix را قرار می‌دهیم (با یادآوری اینکه i² = -1, i³ = -i, i⁴ = 1):\ne^(ix) = 1 + ix − x²/2! − ix³/3! + x⁴/4! + ix⁵/5! − ...\n\nگام ۳: جملات حقیقی و موهومی را جدا می‌کنیم:\ne^(ix) = (1 − x²/2! + x⁴/4! − ...) + i(x − x³/3! + x⁵/5! − ...)\n\nگام ۴: عبارت داخل پرانتز اول بسط cos(x) و پرانتز دوم بسط sin(x) است؛ پس فرمول اویلر به دست می‌آید:\ne^(ix) = cos(x) + i·sin(x)\n\nگام ۵: مقدار x = π را قرار می‌دهیم:\ne^(iπ) = cos(π) + i·sin(π) = -1 + i(0) = -1  ⇒  e^(iπ) + 1 = 0. ∎`,
+          formal: `با توجه به همگرایی مطلق سری‌های توانی روی ℂ، بازآرایی جملات سری e^{iz} مجاز است. از آنجا که Re(e^{ix}) = ∑_{k=0}^∞ (-1)^k x^{2k}/(2k)! = cos(x) و Im(e^{ix}) = ∑_{k=0}^∞ (-1)^k x^{2k+1}/(2k+1)! = sin(x)، داریم e^{ix} = cos(x) + i sin(x). با ارزیابی در x = π، e^{iπ} = -1 حاصل می‌شود. ∎`,
+        },
+        {
+          keys: ["تالس", "thales", "موازی"],
+          title: "اثبات قضیه تالس در مثلث",
+          intuitive: `خط موازی با قاعده، مثلث را به دو بخش تقسیم می‌کند. دو مثلث کوچک در وسط دارای قاعده مشترک و ارتفاع برابر هستند، پس مساحت برابری دارند. با مقایسه نسبت مساحت‌ها به پایه مثلث‌ها، نسبت اضلاع برابر به دست می‌آید.`,
+          standard: `قضیه: اگر خطی موازی یکی از اضلاع مثلث رسم شود و دو ضلع دیگر را قطع کند، آن‌ها را به نسبت مساوی تقسیم می‌کند (AD/DB = AE/EC).\n\nگام ۱: در مثلث ABC، خط DE موازی BC رسم شده است. نقاط B به E و C به D را وصل می‌کنیم.\n\nگام ۲: دو مثلث △BDE و △CDE دارای قاعده مشترک DE هستند و بین دو خط موازی DE و BC قرار دارند؛ پس ارتفاع آن‌ها برابر است و نتیجه می‌گیریم:\nمساحت(△BDE) = مساحت(△CDE)\n\nگام ۳: نسبت مساحت △ADE به △BDE (که ارتفاع مشترک از E دارند) برابر نسبت قاعده‌هایشان است:\nS(△ADE) / S(△BDE) = AD / DB\n\nگام ۴: به همین ترتیب برای طرف دیگر (ارتفاع مشترک از D):\nS(△ADE) / S(△CDE) = AE / EC\n\nگام ۵: چون مخرج دو کسر با هم برابر است، صورت و مخرج کسرها برابرند: AD/DB = AE/EC. ∎`,
+          formal: `فرض کنید DE ∥ BC. ارتفاع h₁ را از E بر AB و ارتفاع h₂ را از D بر AC رسم می‌کنیم. داریم S(△ADE)/S(△BDE) = (½·AD·h₁)/(½·DB·h₁) = AD/DB و S(△ADE)/S(△CDE) = (½·AE·h₂)/(½·EC·h₂) = AE/EC. از آنجا که △BDE و △CDE در قاعده DE و ارتفاع بین دو خط موازی مشترکند، S(△BDE) = S(△CDE) و لذا AD/DB = AE/EC. ∎`,
+        },
+      ];
+
+      function setProof(q) {
+        document.getElementById("proofQuery").value = q;
+        proveTheorem();
+      }
+
+      function proveTheorem() {
+        const q = document.getElementById("proofQuery").value.trim();
+        const level = document.getElementById("proofLevel").value;
+        if (!q)
+          return out(
+            "proofResult",
+            "لطفاً نام یک قضیه یا مفهوم ریاضی را وارد کن یا یکی از برچسب‌های بالا را انتخاب کن.",
+            true,
+          );
+
+        const norm = toEnDigits(q).toLowerCase();
+        const found = PROOFS_DB.find((item) =>
+          item.keys.some((k) => norm.includes(k)),
+        );
+
+        if (found) {
+          const body = found[level] || found.standard;
+          out("proofResult", `📌 ${found.title}\n\n${body}`);
+        } else {
+          out(
+            "proofResult",
+            `قضیه «${q}» در بانک آماده فعلی ثبت نشده است.\n\nقضایای آماده فعلی برای مشاهده اثبات کامل:\n• گنگ بودن عدد پی (π)\n• قضیه فیثاغورس\n• گنگ بودن √2\n• بی‌نهایت بودن اعداد اول (قضیه اقلیدس)\n• مجموع زوایای داخلی مثلث\n• فرمول مجموع ۱ تا n (گاوس)\n• اتحاد اویلر\n• قضیه تالس\n\nمی‌توانی یکی از موارد بالا را تایپ کنی یا روی دکمه‌های پیشنهادی کلیک کنی.`,
+          );
+        }
+      }
+
+      // ---------------- پارسر امن عبارات ریاضی ----------------
+      function compileMathExpr(rawExpr) {
+        let expr = toEnDigits(rawExpr).trim().toLowerCase();
+        if (!expr) return null;
+        expr = expr
+          .replace(/×/g, "*")
+          .replace(/÷/g, "/")
+          .replace(/−/g, "-")
+          .replace(/\^/g, "**")
+          .replace(/(\d)(x)/g, "$1*$2")
+          .replace(/(\d)\(/g, "$1*(")
+          .replace(/\)\(/g, ")*(")
+          .replace(/\bpi\b|π/g, "Math.PI")
+          .replace(/\be\b/g, "Math.E")
+          .replace(/\bsin\(/g, "Math.sin(")
+          .replace(/\bcos\(/g, "Math.cos(")
+          .replace(/\btan\(/g, "Math.tan(")
+          .replace(/\basin\(/g, "Math.asin(")
+          .replace(/\bacos\(/g, "Math.acos(")
+          .replace(/\batan\(/g, "Math.atan(")
+          .replace(/\bsqrt\(|√\(/g, "Math.sqrt(")
+          .replace(/\babs\(/g, "Math.abs(")
+          .replace(/\bln\(/g, "Math.log(")
+          .replace(/\blog\(/g, "Math.log10(");
+
+        const cleaned = expr.replace(
+          /Math\.(sin|cos|tan|asin|acos|atan|sqrt|abs|log10|log|PI|E)/g,
+          "",
+        );
+        if (/[^0-9x+\-*/().\s]/.test(cleaned)) return null;
+
+        try {
+          return new Function("x", `"use strict"; return (${expr});`);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      // ---------------- رسم نمودار توابع ----------------
+      let graphState = {
+        scale: 42,
+        offsetX: 0,
+        offsetY: 0,
+        dragging: false,
+        lastX: 0,
+        lastY: 0,
+      };
+
+      function zoomGraph(factor) {
+        graphState.scale = Math.max(
+          8,
+          Math.min(300, graphState.scale * factor),
+        );
+        drawGraph();
+      }
+
+      function resetGraph() {
+        graphState.scale = 42;
+        graphState.offsetX = 0;
+        graphState.offsetY = 0;
+        drawGraph();
+      }
+
+      function saveGraph() {
+        const canvas = document.getElementById("plotCanvas");
+        const link = document.createElement("a");
+        link.download = "riyaziyar-graph.png";
+        link.href = canvas.toDataURL();
+        link.click();
+      }
+
+      function drawGraph() {
+        const canvas = document.getElementById("plotCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const w = canvas.width,
+          h = canvas.height;
+        const isLight = document.body.classList.contains("light");
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = isLight ? "#f8fafc" : "#0b162a";
+        ctx.fillRect(0, 0, w, h);
+
+        const cx = w / 2 + graphState.offsetX;
+        const cy = h / 2 + graphState.offsetY;
+        const s = graphState.scale;
+
+        ctx.strokeStyle = isLight ? "#e2e8f0" : "#1b2c47";
+        ctx.lineWidth = 1;
+        const startX = Math.floor(-cx / s);
+        const endX = Math.ceil((w - cx) / s);
+        for (let gx = startX; gx <= endX; gx++) {
+          const px = cx + gx * s;
+          ctx.beginPath();
+          ctx.moveTo(px, 0);
+          ctx.lineTo(px, h);
+          ctx.stroke();
+        }
+        const startY = Math.floor((cy - h) / s);
+        const endY = Math.ceil(cy / s);
+        for (let gy = startY; gy <= endY; gy++) {
+          const py = cy - gy * s;
+          ctx.beginPath();
+          ctx.moveTo(0, py);
+          ctx.lineTo(w, py);
+          ctx.stroke();
+        }
+
+        ctx.strokeStyle = isLight ? "#64748b" : "#4b658a";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, cy);
+        ctx.lineTo(w, cy);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(cx, 0);
+        ctx.lineTo(cx, h);
+        ctx.stroke();
+
+        ctx.fillStyle = isLight ? "#475569" : "#9baec8";
+        ctx.font = "11px Tahoma";
+        ctx.textAlign = "center";
+        for (let gx = startX; gx <= endX; gx++) {
+          if (gx === 0) continue;
+          const px = cx + gx * s;
+          ctx.fillText(gx, px, Math.min(h - 6, Math.max(14, cy + 14)));
+        }
+        ctx.textAlign = "right";
+        for (let gy = startY; gy <= endY; gy++) {
+          if (gy === 0) continue;
+          const py = cy - gy * s;
+          ctx.fillText(gy, Math.min(w - 6, Math.max(24, cx - 6)), py + 4);
+        }
+
+        const f1 = compileMathExpr(document.getElementById("fn1").value);
+        const f2 = compileMathExpr(document.getElementById("fn2").value);
+        const roots = [];
+
+        function plotFn(fn, color, recordRoots) {
+          if (!fn) return;
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          let started = false;
+          let prevY = null,
+            prevX = null;
+
+          for (let px = 0; px <= w; px += 1.5) {
+            const x = (px - cx) / s;
+            let y;
+            try {
+              y = fn(x);
+            } catch (e) {
+              y = NaN;
+            }
+            if (
+              typeof y !== "number" ||
+              !Number.isFinite(y) ||
+              Math.abs(y) > 1e5
+            ) {
+              started = false;
+              prevY = null;
+              continue;
+            }
+            if (
+              recordRoots &&
+              prevY !== null &&
+              prevY * y <= 0 &&
+              Math.abs(y - prevY) < 20
+            ) {
+              const rootX =
+                Math.abs(y - prevY) < 1e-9
+                  ? x
+                  : prevX - (prevY * (x - prevX)) / (y - prevY);
+              if (roots.every((r) => Math.abs(r - rootX) > 0.08))
+                roots.push(rootX);
+            }
+            const py = cy - y * s;
+            if (!started) {
+              ctx.moveTo(px, py);
+              started = true;
+            } else {
+              ctx.lineTo(px, py);
+            }
+            prevY = y;
+            prevX = x;
+          }
+          ctx.stroke();
+        }
+
+        plotFn(f1, "#38bdf8", true);
+        plotFn(f2, "#f472b6", false);
+
+        let info = "";
+        if (!f1 && document.getElementById("fn1").value.trim())
+          info += "⚠️ عبارت f(x) نامعتبر است. ";
+        if (f1) {
+          const y0 = f1(0);
+          if (Number.isFinite(y0)) info += `عرض از مبدأ f(0) = ${fmt(y0)}  |  `;
+          info += roots.length
+            ? `ریشه‌های تقریبی در بازه دید: ${roots.slice(0, 6).map(fmt).join(" , ")}`
+            : "ریشه‌ای در محدوده فعلی دیده نشد.";
+        }
+        document.getElementById("graphInfo").innerText =
+          info || "عبارت تابع را وارد کن.";
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        const canvas = document.getElementById("plotCanvas");
+        canvas.addEventListener("mousedown", (e) => {
+          graphState.dragging = true;
+          graphState.lastX = e.clientX;
+          graphState.lastY = e.clientY;
+        });
+        window.addEventListener("mousemove", (e) => {
+          if (!graphState.dragging) return;
+          graphState.offsetX += e.clientX - graphState.lastX;
+          graphState.offsetY += e.clientY - graphState.lastY;
+          graphState.lastX = e.clientX;
+          graphState.lastY = e.clientY;
+          drawGraph();
+        });
+        window.addEventListener("mouseup", () => (graphState.dragging = false));
+        canvas.addEventListener(
+          "wheel",
+          (e) => {
+            e.preventDefault();
+            zoomGraph(e.deltaY < 0 ? 1.15 : 0.87);
+          },
+          { passive: false },
+        );
+
+        updateConvUnits();
+      });
+
+      // ---------------- آمار و احتمال ----------------
+      function calcStats() {
+        const raw = toEnDigits(document.getElementById("statsData").value);
+        const arr = raw
+          .split(/[,\s،]+/)
+          .filter(Boolean)
+          .map(Number);
+        if (!arr.length || arr.some((x) => !Number.isFinite(x))) {
+          document.getElementById("statsCanvas").style.display = "none";
+          return out(
+            "statsRes",
+            "لطفاً مجموعه‌ای از اعداد معتبر وارد کن.",
+            true,
+          );
+        }
+        const n = arr.length;
+        const sorted = [...arr].sort((a, b) => a - b);
+        const sum = arr.reduce((a, b) => a + b, 0);
+        const mean = sum / n;
+        const median =
+          n % 2 === 1
+            ? sorted[(n - 1) / 2]
+            : (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
+
+        const freq = {};
+        let maxF = 0;
+        arr.forEach((x) => {
+          freq[x] = (freq[x] || 0) + 1;
+          if (freq[x] > maxF) maxF = freq[x];
+        });
+        const modes =
+          maxF > 1
+            ? Object.keys(freq).filter((k) => freq[k] === maxF)
+            : ["ندارد (همه یک‌بار تکرار شده‌اند)"];
+
+        const sqDiff = arr.reduce((acc, x) => acc + (x - mean) ** 2, 0);
+        const popVar = sqDiff / n;
+        const sampleVar = n > 1 ? sqDiff / (n - 1) : 0;
+
+        const qPos = (p) => {
+          const pos = (n - 1) * p;
+          const base = Math.floor(pos);
+          const rest = pos - base;
+          return sorted[base + 1] !== undefined
+            ? sorted[base] + rest * (sorted[base + 1] - sorted[base])
+            : sorted[base];
+        };
+        const q1 = qPos(0.25),
+          q3 = qPos(0.75);
+
+        out(
+          "statsRes",
+          `تعداد داده‌ها (n): ${n}
+داده‌های مرتب‌شده: ${sorted.join(" , ")}
+مجموع کل: ${fmt(sum)}
+میانگین (Mean): ${fmt(mean)}
+میانه (Median): ${fmt(median)}
+نما / مد (Mode): ${modes.join(" , ")}
+کمینه: ${sorted[0]}  |  بیشینه: ${sorted[n - 1]}  |  دامنه تغییرات: ${fmt(sorted[n - 1] - sorted[0])}
+چارک اول (Q1): ${fmt(q1)}  |  چارک سوم (Q3): ${fmt(q3)}  |  دامنه میان‌چارکی (IQR): ${fmt(q3 - q1)}
+واریانس جامعه (σ²): ${fmt(popVar)}  |  انحراف معیار جامعه (σ): ${fmt(Math.sqrt(popVar))}
+واریانس نمونه (s²): ${fmt(sampleVar)}  |  انحراف معیار نمونه (s): ${fmt(Math.sqrt(sampleVar))}`,
+        );
+
+        const canvas = document.getElementById("statsCanvas");
+        canvas.style.display = "block";
+        const ctx = canvas.getContext("2d");
+        const w = canvas.width,
+          h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        const maxVal = Math.max(...arr.map(Math.abs), 1);
+        const barW = Math.max(12, Math.min(55, (w - 60) / n - 8));
+        arr.forEach((v, i) => {
+          const bh = (Math.abs(v) / maxVal) * (h - 55);
+          const x = 35 + i * ((w - 60) / n);
+          const y = h - 30 - bh;
+          ctx.fillStyle = "#38bdf8";
+          ctx.fillRect(x, y, barW, bh);
+          ctx.fillStyle = document.body.classList.contains("light")
+            ? "#0f172a"
+            : "#f1f5f9";
+          ctx.font = "11px Tahoma";
+          ctx.textAlign = "center";
+          ctx.fillText(fmt(v), x + barW / 2, y - 5);
+        });
+      }
+
+      function fact(n) {
+        if (n < 0 || !Number.isInteger(n)) return NaN;
+        if (n > 170) return Infinity;
+        let r = 1;
+        for (let i = 2; i <= n; i++) r *= i;
+        return r;
+      }
+
+      function calcProb() {
+        const n = getNum("combN"),
+          r = getNum("combR"),
+          p = getNum("probP");
+        if (
+          !Number.isInteger(n) ||
+          !Number.isInteger(r) ||
+          n < 0 ||
+          r < 0 ||
+          r > n
+        ) {
+          return out(
+            "probRes",
+            "مقادیر n و r باید اعداد صحیح نامنفی و r ≤ n باشند.",
+            true,
+          );
+        }
+        const perm = fact(n) / fact(n - r);
+        const comb = perm / fact(r);
+        let binomText = "";
+        if (Number.isFinite(p) && p >= 0 && p <= 1) {
+          const probX = comb * p ** r * (1 - p) ** (n - r);
+          binomText = `\n--- توزیع دوجمله‌ای B(${n}, ${p}) ---\nاحتمال دقیقاً ${r} موفقیت P(X=${r}): ${fmt(probX)} (${fmt(probX * 100)}%)\nامید ریاضی E(X) = np = ${fmt(n * p)}\nواریانس Var(X) = np(1-p) = ${fmt(n * p * (1 - p))}`;
+        }
+        out(
+          "probRes",
+          `ترکیب C(${n}, ${r}) = ${fmt(comb)}
+جایگشت P(${n}, ${r}) = ${fmt(perm)}
+فاکتوریل ${n}! = ${fmt(fact(n))}${binomText}`,
+        );
+      }
+
+      // ---------------- تبدیل واحد ----------------
+      const CONV_UNITS = {
+        angle: {
+          deg: { name: "درجه (°)", toBase: (v) => v, fromBase: (v) => v },
+          rad: {
+            name: "رادیان (rad)",
+            toBase: (v) => (v * 180) / Math.PI,
+            fromBase: (v) => (v * Math.PI) / 180,
+          },
+          grad: {
+            name: "گراد (grad)",
+            toBase: (v) => v * 0.9,
+            fromBase: (v) => v / 0.9,
+          },
+        },
+        length: {
+          m: { name: "متر (m)", toBase: (v) => v, fromBase: (v) => v },
+          km: {
+            name: "کیلومتر (km)",
+            toBase: (v) => v * 1000,
+            fromBase: (v) => v / 1000,
+          },
+          cm: {
+            name: "سانتی‌متر (cm)",
+            toBase: (v) => v / 100,
+            fromBase: (v) => v * 100,
+          },
+          mm: {
+            name: "میلی‌متر (mm)",
+            toBase: (v) => v / 1000,
+            fromBase: (v) => v * 1000,
+          },
+          in: {
+            name: "اینچ (in)",
+            toBase: (v) => v * 0.0254,
+            fromBase: (v) => v / 0.0254,
+          },
+          ft: {
+            name: "فوت (ft)",
+            toBase: (v) => v * 0.3048,
+            fromBase: (v) => v / 0.3048,
+          },
+          mi: {
+            name: "مایل (mile)",
+            toBase: (v) => v * 1609.344,
+            fromBase: (v) => v / 1609.344,
+          },
+        },
+        area: {
+          m2: { name: "متر مربع (m²)", toBase: (v) => v, fromBase: (v) => v },
+          km2: {
+            name: "کیلومتر مربع (km²)",
+            toBase: (v) => v * 1e6,
+            fromBase: (v) => v / 1e6,
+          },
+          ha: {
+            name: "هکتار (ha)",
+            toBase: (v) => v * 10000,
+            fromBase: (v) => v / 10000,
+          },
+          cm2: {
+            name: "سانتی‌متر مربع (cm²)",
+            toBase: (v) => v / 10000,
+            fromBase: (v) => v * 10000,
+          },
+          ft2: {
+            name: "فوت مربع (ft²)",
+            toBase: (v) => v * 0.092903,
+            fromBase: (v) => v / 0.092903,
+          },
+        },
+        volume: {
+          l: { name: "لیتر (L)", toBase: (v) => v, fromBase: (v) => v },
+          ml: {
+            name: "میلی‌لیتر / سی‌سی (mL)",
+            toBase: (v) => v / 1000,
+            fromBase: (v) => v * 1000,
+          },
+          m3: {
+            name: "متر مکعب (m³)",
+            toBase: (v) => v * 1000,
+            fromBase: (v) => v / 1000,
+          },
+          gal: {
+            name: "گالن آمریکایی (gal)",
+            toBase: (v) => v * 3.78541,
+            fromBase: (v) => v / 3.78541,
+          },
+        },
+        temp: {
+          c: { name: "سلسیوس (°C)", toBase: (v) => v, fromBase: (v) => v },
+          f: {
+            name: "فارنهایت (°F)",
+            toBase: (v) => ((v - 32) * 5) / 9,
+            fromBase: (v) => (v * 9) / 5 + 32,
+          },
+          k: {
+            name: "کلوین (K)",
+            toBase: (v) => v - 273.15,
+            fromBase: (v) => v + 273.15,
+          },
+        },
+        speed: {
+          mps: {
+            name: "متر بر ثانیه (m/s)",
+            toBase: (v) => v,
+            fromBase: (v) => v,
+          },
+          kmh: {
+            name: "کیلومتر بر ساعت (km/h)",
+            toBase: (v) => v / 3.6,
+            fromBase: (v) => v * 3.6,
+          },
+          mph: {
+            name: "مایل بر ساعت (mph)",
+            toBase: (v) => v * 0.44704,
+            fromBase: (v) => v / 0.44704,
+          },
+        },
+        mass: {
+          kg: { name: "کیلوگرم (kg)", toBase: (v) => v, fromBase: (v) => v },
+          g: {
+            name: "گرم (g)",
+            toBase: (v) => v / 1000,
+            fromBase: (v) => v * 1000,
+          },
+          mg: {
+            name: "میلی‌گرم (mg)",
+            toBase: (v) => v / 1e6,
+            fromBase: (v) => v * 1e6,
+          },
+          ton: {
+            name: "تن (ton)",
+            toBase: (v) => v * 1000,
+            fromBase: (v) => v / 1000,
+          },
+          lb: {
+            name: "پوند (lb)",
+            toBase: (v) => v * 0.453592,
+            fromBase: (v) => v / 0.453592,
+          },
+        },
+      };
+
+      function updateConvUnits() {
+        const cat = document.getElementById("convCat").value;
+        const units = CONV_UNITS[cat];
+        const keys = Object.keys(units);
+        const opts = keys
+          .map((k) => `<option value="${k}">${units[k].name}</option>`)
+          .join("");
+        document.getElementById("convFrom").innerHTML = opts;
+        document.getElementById("convTo").innerHTML = opts;
+        if (keys.length > 1) document.getElementById("convTo").value = keys[1];
+        doConvert();
+      }
+
+      function swapConv() {
+        const f = document.getElementById("convFrom");
+        const t = document.getElementById("convTo");
+        const tmp = f.value;
+        f.value = t.value;
+        t.value = tmp;
+        doConvert();
+      }
+
+      function doConvert() {
+        const cat = document.getElementById("convCat").value;
+        const val = getNum("convVal");
+        if (!Number.isFinite(val))
+          return out("convRes", "مقدار عددی معتبر وارد کن.", true);
+        const units = CONV_UNITS[cat];
+        const fromKey = document.getElementById("convFrom").value;
+        const toKey = document.getElementById("convTo").value;
+        const baseVal = units[fromKey].toBase(val);
+        const res = units[toKey].fromBase(baseVal);
+
+        let allList = Object.keys(units)
+          .map((k) => `• ${units[k].name}: ${fmt(units[k].fromBase(baseVal))}`)
+          .join("\n");
+        out(
+          "convRes",
+          `${fmt(val)} ${units[fromKey].name} = ${fmt(res)} ${units[toKey].name}\n\nمعادل در تمام واحدهای این دسته:\n${allList}`,
+        );
+      }
+
+      // ---------------- جبر، هندسه و نظریه اعداد ----------------
+      function linear() {
+        const a = getNum("ea"),
+          b = getNum("eb"),
+          c = getNum("ec");
+        if (![a, b, c].every(Number.isFinite))
+          return out("er", "لطفاً هر سه عدد را وارد کن.", true);
+        if (a === 0)
+          return out(
+            "er",
+            b === c
+              ? "معادله بی‌نهایت جواب دارد (اتحاد)."
+              : "معادله جواب ندارد (ناسازگار).",
+            b !== c,
+          );
+        out(
+          "er",
+          `معادله: ${fmt(a)}x + (${fmt(b)}) = ${fmt(c)}
+گام ۱: عدد ثابت را به طرف دیگر می‌بریم:
+${fmt(a)}x = ${fmt(c - b)}
+گام ۲: دو طرف را بر ${fmt(a)} تقسیم می‌کنیم:
+x = ${fmt((c - b) / a)}`,
+        );
+      }
+
+      function quadratic() {
+        const a = getNum("qa"),
+          b = getNum("qb"),
+          c = getNum("qc");
+        if (![a, b, c].every(Number.isFinite))
+          return out("qr", "لطفاً ضرایب a، b و c را وارد کن.", true);
+        if (a === 0) {
+          if (b === 0)
+            return out(
+              "qr",
+              c === 0 ? "بی‌نهایت جواب دارد." : "جوابی ندارد.",
+              c !== 0,
+            );
+          return out(
+            "qr",
+            `چون a = 0 است، معادله خطی است:\nx = ${fmt(-c / b)}`,
+          );
+        }
+        const d = b * b - 4 * a * c;
+        if (d < 0) {
+          const re = -b / (2 * a);
+          const im = Math.sqrt(-d) / (2 * a);
+          return out(
+            "qr",
+            `ممیّز Δ = b² - 4ac = ${fmt(d)} (< 0)
+این معادله ریشه حقیقی ندارد و دو ریشه مختلط مزدوج دارد:
+x₁ = ${fmt(re)} + ${fmt(im)}i
+x₂ = ${fmt(re)} - ${fmt(im)}i`,
+          );
+        }
+        const x1 = (-b + Math.sqrt(d)) / (2 * a);
+        const x2 = (-b - Math.sqrt(d)) / (2 * a);
+        out(
+          "qr",
+          `Δ = b² - 4ac = ${fmt(d)}
+فرمول کلی: x = (-b ± √Δ) / 2a
+${d === 0 ? `ریشه مضاعف: x = ${fmt(x1)}` : `ریشه اول: x₁ = ${fmt(x1)}\nریشه دوم: x₂ = ${fmt(x2)}`}`,
+        );
+      }
+
+      function gcd(a, b) {
+        a = Math.abs(a);
+        b = Math.abs(b);
+        while (b) {
+          let t = b;
+          b = a % b;
+          a = t;
+        }
+        return a;
+      }
+
+      function gcdCalc() {
+        const raw = toEnDigits(document.getElementById("nums").value);
+        const arr = raw
+          .split(/[,\s،]+/)
+          .filter(Boolean)
+          .map(Number);
+        if (
+          !arr.length ||
+          arr.some((x) => !Number.isSafeInteger(x) || x === 0)
+        ) {
+          return out("gr", "اعداد صحیح و غیرصفر وارد کن.", true);
+        }
+        const g = arr.map(Math.abs).reduce(gcd);
+        const l = arr.map(Math.abs).reduce((a, b) => (a / gcd(a, b)) * b);
+        out("gr", `اعداد: ${arr.join(" , ")}\nب.م.م = ${g}\nک.م.م = ${l}`);
+      }
+
+      function fraction() {
+        const a = getNum("a1"),
+          b = getNum("b1"),
+          c = getNum("a2"),
+          d = getNum("b2");
+        if (![a, b, c, d].every(Number.isFinite) || b === 0 || d === 0) {
+          return out(
+            "fr",
+            "صورت و مخرج معتبر وارد کن (مخرج نمی‌تواند صفر باشد).",
+            true,
+          );
+        }
+        const op = document.getElementById("op").value;
+        let n, den, steps;
+        if (op === "+") {
+          n = a * d + c * b;
+          den = b * d;
+          steps = `(${fmt(a)}×${fmt(d)} + ${fmt(c)}×${fmt(b)}) / (${fmt(b)}×${fmt(d)})`;
+        }
+        if (op === "-") {
+          n = a * d - c * b;
+          den = b * d;
+          steps = `(${fmt(a)}×${fmt(d)} - ${fmt(c)}×${fmt(b)}) / (${fmt(b)}×${fmt(d)})`;
+        }
+        if (op === "*") {
+          n = a * c;
+          den = b * d;
+          steps = `(${fmt(a)}×${fmt(c)}) / (${fmt(b)}×${fmt(d)})`;
+        }
+        if (op === "/") {
+          if (c === 0)
+            return out("fr", "تقسیم بر کسر صفر امکان‌پذیر نیست.", true);
+          n = a * d;
+          den = b * c;
+          steps = `(${fmt(a)}×${fmt(d)}) / (${fmt(b)}×${fmt(c)})`;
+        }
+        if (Number.isInteger(n) && Number.isInteger(den)) {
+          const g = gcd(n, den);
+          n /= g;
+          den /= g;
+        }
+        if (den < 0) {
+          n = -n;
+          den = -den;
+        }
+        out(
+          "fr",
+          `مراحل: ${steps}\nکسر ساده‌شده: ${fmt(n)} / ${fmt(den)}\nمقدار اعشاری: ${fmt(n / den)}`,
+        );
+      }
+
+      function percent() {
+        const v = getNum("pv"),
+          p = getNum("pp");
+        if (!Number.isFinite(v) || !Number.isFinite(p))
+          return out("pr", "عدد اصلی و درصد را وارد کن.", true);
+        const part = (v * p) / 100;
+        out(
+          "pr",
+          `${fmt(p)}% از ${fmt(v)} = ${fmt(part)}
+با افزایش ${fmt(p)}%: ${fmt(v + part)}
+با کاهش (تخفیف) ${fmt(p)}%: ${fmt(v - part)}`,
+        );
+      }
+
+      function power() {
+        const a = getNum("base"),
+          b = getNum("exp");
+        if (!Number.isFinite(a) || !Number.isFinite(b))
+          return out("powr", "پایه و توان را وارد کن.", true);
+        out("powr", `${fmt(a)} ^ ${fmt(b)} = ${fmt(a ** b)}`);
+      }
+
+      function rootCalc() {
+        const a = getNum("root");
+        if (!Number.isFinite(a))
+          return out("rr", "عدد زیر رادیکال را وارد کن.", true);
+        if (a < 0)
+          return out(
+            "rr",
+            `در اعداد حقیقی تعریف نشده است.\nدر اعداد مختلط: ${fmt(Math.sqrt(-a))}i`,
+          );
+        let simp = "";
+        if (Number.isInteger(a) && a > 1) {
+          let outSq = 1,
+            rem = a;
+          for (let i = 2; i * i <= rem; i++) {
+            while (rem % (i * i) === 0) {
+              outSq *= i;
+              rem /= i * i;
+            }
+          }
+          if (outSq > 1)
+            simp = `\nفرم رادیکالی ساده‌شده: ${rem === 1 ? outSq : `${outSq}√${rem}`}`;
+        }
+        out("rr", `√${fmt(a)} = ${fmt(Math.sqrt(a))}${simp}`);
+      }
+
+      function shapeFields() {
+        const s = document.getElementById("shape").value;
+        const map = {
+          rect: ["طول", "عرض"],
+          square: ["اندازه ضلع"],
+          circle: ["شعاع (r)"],
+          triangle_bh: ["قاعده", "ارتفاع وارد بر قاعده"],
+          triangle_3s: ["ضلع اول (a)", "ضلع دوم (b)", "ضلع سوم (c)"],
+        };
+        document.getElementById("shapeinputs").innerHTML = map[s]
+          .map(
+            (label, i) =>
+              `<input id="sh${i}" type="text" placeholder="${label}">`,
+          )
+          .join("");
+      }
+      shapeFields();
+
+      function geometry() {
+        const s = document.getElementById("shape").value;
+        const a = getNum("sh0"),
+          b = getNum("sh1"),
+          c = getNum("sh2");
+
+        if (s === "square") {
+          if (!Number.isFinite(a) || a <= 0)
+            return out("geomr", "ضلع مثبت وارد کن.", true);
+          return out(
+            "geomr",
+            `مساحت مربع = ${fmt(a * a)}\nمحیط مربع = ${fmt(4 * a)}\nطول قطر = ${fmt(a * Math.SQRT2)}`,
+          );
+        }
+        if (s === "circle") {
+          if (!Number.isFinite(a) || a <= 0)
+            return out("geomr", "شعاع مثبت وارد کن.", true);
+          return out(
+            "geomr",
+            `مساحت دایره = ${fmt(Math.PI * a * a)} (${fmt(a * a)}π)\nمحیط دایره = ${fmt(2 * Math.PI * a)} (${fmt(2 * a)}π)\nقطر = ${fmt(2 * a)}`,
+          );
+        }
+        if (s === "rect") {
+          if (!Number.isFinite(a) || !Number.isFinite(b) || a <= 0 || b <= 0)
+            return out("geomr", "طول و عرض مثبت وارد کن.", true);
+          return out(
+            "geomr",
+            `مساحت مستطیل = ${fmt(a * b)}\nمحیط مستطیل = ${fmt(2 * (a + b))}\nطول قطر = ${fmt(Math.hypot(a, b))}`,
+          );
+        }
+        if (s === "triangle_bh") {
+          if (!Number.isFinite(a) || !Number.isFinite(b) || a <= 0 || b <= 0)
+            return out("geomr", "قاعده و ارتفاع مثبت وارد کن.", true);
+          return out("geomr", `مساحت مثلث = ${fmt((a * b) / 2)}`);
+        }
+        if (s === "triangle_3s") {
+          if (![a, b, c].every((x) => Number.isFinite(x) && x > 0))
+            return out("geomr", "هر سه ضلع باید مثبت باشند.", true);
+          if (a + b <= c || a + c <= b || b + c <= a)
+            return out(
+              "geomr",
+              "این سه ضلع مثلث تشکیل نمی‌دهند (نامساوی مثلثی برقرار نیست).",
+              true,
+            );
+          const p = (a + b + c) / 2;
+          const area = Math.sqrt(p * (p - a) * (p - b) * (p - c));
+          return out(
+            "geomr",
+            `محیط مثلث = ${fmt(a + b + c)}\nنصف محیط (p) = ${fmt(p)}\nمساحت (فرمول هرون) = ${fmt(area)}`,
+          );
+        }
+      }
+
+      function prime() {
+        const n = getNum("pn");
+        if (!Number.isSafeInteger(n) || n < 2)
+          return out("prr", "عدد صحیح بزرگ‌تر یا مساوی ۲ وارد کن.", true);
+        const factors = [];
+        let x = n;
+        for (let i = 2; i * i <= x; i++) {
+          while (x % i === 0) {
+            factors.push(i);
+            x /= i;
+          }
+        }
+        if (x > 1) factors.push(x);
+
+        const divs = [];
+        for (let i = 1; i * i <= n; i++) {
+          if (n % i === 0) {
+            divs.push(i);
+            if (i !== n / i) divs.push(n / i);
+          }
+        }
+        divs.sort((a, b) => a - b);
+
+        out(
+          "prr",
+          `${n} ${factors.length === 1 ? "یک عدد اول است ✓" : "یک عدد مرکب است."}
+تجزیه به عوامل اول: ${factors.join(" × ")}
+تعداد مقسوم‌علیه‌ها: ${divs.length}
+مقسوم‌علیه‌ها: ${divs.join(" , ")}`,
+        );
+      }
+
+      // ---------------- ماشین حساب علمی ----------------
+      const calcHist = [];
+      function put(x) {
+        const el = document.getElementById("display");
+        el.value += x;
+        el.focus();
+      }
+      function backspace() {
+        const el = document.getElementById("display");
+        el.value = el.value.slice(0, -1);
+      }
+      function calculate() {
+        let raw = toEnDigits(document.getElementById("display").value).trim();
+        if (!raw) return out("calcr", "عبارت ریاضی وارد کن.", true);
+
+        const openCount = (raw.match(/\(/g) || []).length;
+        const closeCount = (raw.match(/\)/g) || []).length;
+        if (openCount > closeCount) raw += ")".repeat(openCount - closeCount);
+
+        let processed = raw.replace(/(\d+)!/g, (_, m) => `fact(${m})`);
+        processed = processed
+          .replace(/×/g, "*")
+          .replace(/÷/g, "/")
+          .replace(/−/g, "-")
+          .replace(/\^/g, "**")
+          .replace(/\bpi\b|π/gi, "Math.PI")
+          .replace(/\bsin\(/gi, "Math.sin(")
+          .replace(/\bcos\(/gi, "Math.cos(")
+          .replace(/\btan\(/gi, "Math.tan(")
+          .replace(/\bsqrt\(|√\(/gi, "Math.sqrt(")
+          .replace(/\bln\(/gi, "Math.log(")
+          .replace(/\blog\(/gi, "Math.log10(");
+
+        const check = processed.replace(
+          /Math\.(sin|cos|tan|sqrt|log10|log|PI)|fact/g,
+          "",
+        );
+        if (/[^0-9+\-*/().\s]/.test(check))
+          return out("calcr", "عبارت شامل کاراکتر غیرمجاز است.", true);
+
+        try {
+          const f = new Function(
+            "fact",
+            `"use strict"; return (${processed});`,
+          );
+          const res = f(fact);
+          if (typeof res !== "number" || !Number.isFinite(res)) throw 0;
+          const formatted = fmt(res);
+          out("calcr", `${raw} = ${formatted}`);
+          calcHist.unshift(`${raw} = ${formatted}`);
+          if (calcHist.length > 5) calcHist.pop();
+          document.getElementById("calcHistory").innerHTML =
+            "<b>تاریخچه اخیر:</b><br>" + calcHist.join("<br>");
+        } catch (e) {
+          out("calcr", "عبارت ریاضی نامعتبر است.", true);
+        }
+      }
+    </script>
+  </body>
+</html>
